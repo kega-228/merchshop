@@ -1,0 +1,33 @@
+@baseUrl = https://localhost:7008
+@routePrefix = products
+
+### 1. Получить все доступные товары (IsAvailable == true)
+GET {{baseUrl}}/{{routePrefix}}
+Accept: application/json
+
+### 2. Получить товар по ID
+GET {{baseUrl}}/{{routePrefix}}/1
+Accept: application/json
+
+### 3. Создать новый товар (обратный маппинг ProductDTO -> Product в AutoMapper сейчас не настроен)
+POST {{baseUrl}}/{{routePrefix}}
+Content-Type: application/json
+
+{
+  "name": "Espresso Beans 1kg",
+  "price": 24.50
+}
+
+### 4. Обновить товар (внимание: в контроллере несколько [FromBody] — см. примечание ниже)
+PUT {{baseUrl}}/{{routePrefix}}/1
+Content-Type: application/json
+
+{
+  "name": "Espresso Beans 1kg Dark Roast",
+  "isAvailable": true,
+  "price": 26.00
+}
+
+### 5. Удалить товар по ID
+DELETE {{baseUrl}}/{{routePrefix}}/1
+Accept: application/json
