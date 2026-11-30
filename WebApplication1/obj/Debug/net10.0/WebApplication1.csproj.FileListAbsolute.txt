@@ -156,3 +156,5 @@
 /home/zhenia/RiderProjects/WebApplication1/WebApplication1/bin/Debug/net10.0/runtimes/win-x64/native/e_sqlite3.dll
 /home/zhenia/RiderProjects/WebApplication1/WebApplication1/bin/Debug/net10.0/runtimes/win-x86/native/e_sqlite3.dll
 /home/zhenia/RiderProjects/WebApplication1/WebApplication1/obj/Debug/net10.0/compressed/xuzwmtajel-{0}-3am7z30cm6-3am7z30cm6.gz
+/home/zhenia/RiderProjects/WebApplication1/WebApplication1/obj/Debug/net10.0/WebApplication1.sourcelink.json
+/home/zhenia/RiderProjects/WebApplication1/WebApplication1/obj/Debug/net10.0/compressed/6c2y0p0mtg-{0}-4p8qdfffzw-4p8qdfffzw.gz

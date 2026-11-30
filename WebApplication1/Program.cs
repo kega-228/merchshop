@@ -12,6 +12,7 @@ builder.Services.AddDbContext<ApiDbContext>(options =>
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
 
+builder.Services.AddScoped<OrderService>();
 builder.Services.AddScoped<ProductService>();
 
 builder.Services.AddAutoMapper(o => { }, typeof(ProductMapperProfile));

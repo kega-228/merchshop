@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Корзина</title>
+    <style>
+        :root {
+            --bg: #f5f6f8; --surface: #fff; --text: #1d2330; --muted: #6b7385;
+            --line: #dfe3ea; --accent: #2457d6; --danger: #c93a3a; --ok: #1f8a4c;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root { --bg: #14171d; --surface: #1c2029; --text: #e8ebf2; --muted: #8f98ab;
+                --line: #2c3240; --accent: #6d9bff; --danger: #ff7b7b; --ok: #52c785; }
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text);
+            font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+        main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+        h1 { font-size: 24px; margin: 0 0 8px; }
+        h2 { font-size: 16px; margin: 0 0 12px; }
+        nav { margin-bottom: 20px; font-size: 14px; }
+        nav a { color: var(--accent); }
+        section { background: var(--surface); border: 1px solid var(--line);
+            border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+        .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        input[type=number], select {
+            padding: 9px 10px; border: 1px solid var(--line); border-radius: 6px;
+            background: var(--bg); color: var(--text); font: inherit; }
+        input[type=number] { width: 110px; }
+        select { flex: 1; min-width: 180px; }
+        input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+        button { font: inherit; padding: 8px 14px; border-radius: 6px; cursor: pointer;
+            border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+        button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+        button.danger { color: var(--danger); }
+        button:disabled { opacity: .5; cursor: default; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+        th { color: var(--muted); font-weight: 500; font-size: 13px; }
+        th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        td.actions { text-align: right; white-space: nowrap; }
+        td.actions button { padding: 5px 10px; }
+        .qty { display: inline-flex; align-items: center; gap: 8px; }
+        .qty button { width: 28px; height: 28px; padding: 0; line-height: 1; font-size: 16px; }
+        .qty span { min-width: 24px; text-align: center; }
+        tfoot td { border-bottom: none; font-weight: 600; }
+        .scroll { overflow-x: auto; }
+        .empty { color: var(--muted); padding: 16px 0; }
+        .badge { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 13px;
+            border: 1px solid var(--line); color: var(--muted); margin-left: 8px; vertical-align: middle; }
+        #status { min-height: 22px; margin-bottom: 12px; font-size: 14px; }
+        #status.error { color: var(--danger); } #status.ok { color: var(--ok); }
+        .hint { color: var(--muted); font-size: 13px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Корзина</h1>
+    <nav><a href="index.html">← К товарам</a></nav>
+    <div id="status" role="status" aria-live="polite"></div>
+
+    <section>
+        <h2>Заказ</h2>
+        <div class="bar">
+            <button class="primary" id="create">Новая корзина</button>
+            <span class="hint" style="margin:0">или откройте существующую:</span>
+            <input type="number" id="order-id" min="1" step="1" placeholder="№ заказа" aria-label="Номер заказа">
+            <button id="open">Открыть</button>
+        </div>
+    </section>
+
+    <section id="add-section" hidden>
+        <h2>Добавить товар</h2>
+        <div class="bar">
+            <select id="product" aria-label="Товар"></select>
+            <input type="number" id="qty" min="1" step="1" value="1" aria-label="Количество">
+            <button class="primary" id="add">Добавить</button>
+        </div>
+        <div class="hint">В списке только доступные товары. Если товар уже в корзине, количество увеличится.</div>
+    </section>
+
+    <section id="order-section" hidden>
+        <h2><span id="order-title"></span><span class="badge" id="order-status"></span></h2>
+        <div class="scroll">
+            <table>
+                <thead>
+                <tr><th>Товар</th><th class="num">Кол-во</th><th class="num">Цена</th><th class="num">Сумма</th><th></th></tr>
+                </thead>
+                <tbody id="items"></tbody>
+                <tfoot>
+                <tr><td colspan="3">Итого</td><td class="num" id="total">0,00</td><td></td></tr>
+                </tfoot>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script>
+    // Страница лежит в wwwroot того же приложения, поэтому BASE пустой.
+    const BASE = "";
+    const $ = (id) => document.getElementById(id);
+    const fmt = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const STATUS = { Cart: "Корзина", Placed: "Оформлен", Pending: "В обработке",
+        Completed: "Выполнен", Cancelled: "Отменён" };
+
+    let order = null;
+
+    function say(msg, type = "") { $("status").textContent = msg; $("status").className = type; }
+
+    async function api(path, options = {}) {
+        const res = await fetch(BASE + path, { headers: { "Content-Type": "application/json" }, ...options });
+        const text = await res.text();
+        let body = null;
+        try { body = text ? JSON.parse(text) : null; } catch { body = null; }
+        if (!res.ok) {
+            const msg = (body && (body.detail || body.title)) || `Ошибка ${res.status}`;
+            const err = new Error(msg); err.status = res.status; throw err;
+        }
+        return body;
+    }
+
+    function remember(id) { try { localStorage.setItem("orderId", String(id)); } catch {} }
+    function recall() { try { return localStorage.getItem("orderId"); } catch { return null; } }
+
+    function render() {
+        $("add-section").hidden = !order;
+        $("order-section").hidden = !order;
+        if (!order) return;
+
+        const isCart = order.status === "Cart";
+        $("order-title").textContent = `Заказ №${order.id}`;
+        $("order-status").textContent = STATUS[order.status] || order.status;
+        $("add").disabled = !isCart;
+        $("product").disabled = !isCart;
+        $("qty").disabled = !isCart;
+
+        const body = $("items");
+        body.innerHTML = "";
+        if (!order.orderItems.length) {
+            body.innerHTML = '<tr><td colspan="5" class="empty">Корзина пуста. Добавьте товар выше.</td></tr>';
+        }
+        for (const it of order.orderItems) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td></td>
+        <td class="num"><span class="qty"><button class="minus" aria-label="Уменьшить">−</button><span></span><button class="plus" aria-label="Увеличить">+</button></span></td>
+        <td class="num">${fmt.format(it.unitPrice)}</td><td class="num">${fmt.format(it.totalPrice)}</td>
+        <td class="actions"><button class="danger del">Удалить</button></td>`;
+            tr.children[0].textContent = it.productName ?? `Товар №${it.productId}`; // textContent — защита от XSS
+            tr.querySelector(".qty span").textContent = it.quantity;
+            const minus = tr.querySelector(".minus"), plus = tr.querySelector(".plus"), del = tr.querySelector(".del");
+            minus.disabled = plus.disabled = del.disabled = !isCart;
+            minus.onclick = () => changeQty(it, "reduce");
+            plus.onclick = () => changeQty(it, "add");
+            del.onclick = () => removeItem(it);
+            body.appendChild(tr);
+        }
+        $("total").textContent = fmt.format(order.price);
+    }
+
+    async function loadProducts() {
+        try {
+            const products = await api("/products");
+            const sel = $("product");
+            sel.innerHTML = "";
+            if (!products.length) {
+                sel.innerHTML = '<option value="">Нет доступных товаров</option>';
+                $("add").disabled = true;
+                return;
+            }
+            for (const p of products) {
+                const o = document.createElement("option");
+                o.value = p.id;
+                o.textContent = `${p.name} — ${fmt.format(p.price)}`;
+                sel.appendChild(o);
+            }
+        } catch (e) { say("Не удалось загрузить товары: " + e.message, "error"); }
+    }
+
+    async function openOrder(id) {
+        try {
+            order = await api(`/orders/${id}`);
+            $("order-id").value = order.id;
+            remember(order.id);
+            render();
+            say("");
+        } catch (e) {
+            if (e.status === 404) say(`Заказ №${id} не найден`, "error");
+            else say("Не удалось загрузить заказ: " + e.message, "error");
+        }
+    }
+
+    $("create").onclick = async () => {
+        $("create").disabled = true;
+        try {
+            order = await api("/orders", { method: "POST" });
+            $("order-id").value = order.id;
+            remember(order.id);
+            render();
+            say(`Создана корзина №${order.id}`, "ok");
+        } catch (e) { say("Не удалось создать корзину: " + e.message, "error"); }
+        finally { $("create").disabled = false; }
+    };
+
+    $("open").onclick = () => {
+        const id = parseInt($("order-id").value, 10);
+        if (!id) { say("Введите номер заказа", "error"); return; }
+        openOrder(id);
+    };
+
+    $("add").onclick = async () => {
+        const productId = parseInt($("product").value, 10);
+        const quantity = parseInt($("qty").value, 10);
+        if (!productId) { say("Выберите товар", "error"); return; }
+        if (!quantity) { say("Количество должно быть не меньше 1", "error"); return; }
+        $("add").disabled = true;
+        try {
+            order = await api(`/orders/${order.id}/items`, {
+                method: "POST", body: JSON.stringify({ productId, quantity }) });
+            render();
+            say("Товар добавлен", "ok");
+        } catch (e) { say("Не удалось добавить: " + e.message, "error"); }
+        finally { $("add").disabled = order?.status !== "Cart"; }
+    };
+
+    async function changeQty(it, action) {
+        const buttons = document.querySelectorAll("#items button");
+        buttons.forEach((b) => (b.disabled = true));
+        try {
+            order = await api(`/orders/${order.id}/items/${action}/${it.productId}`, { method: "PUT" });
+            say("");
+        } catch (e) { say("Не удалось изменить количество: " + e.message, "error"); }
+        render();
+    }
+
+    async function removeItem(it) {
+        if (!confirm(`Убрать «${it.productName}» из корзины?`)) return;
+        try {
+            order = await api(`/orders/${order.id}/items/${it.productId}`, { method: "DELETE" });
+            render();
+            say("Товар удалён из корзины", "ok");
+        } catch (e) { say("Не удалось удалить: " + e.message, "error"); }
+    }
+
+    (async () => {
+        await loadProducts();
+        const saved = parseInt(recall(), 10);
+        if (saved) await openOrder(saved);
+    })();
+</script>
+</body>
+</html>
