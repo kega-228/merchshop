@@ -2837,19 +2837,19 @@
     ]
   },
   "packageFolders": {
-    "/home/zhenia/.nuget/packages/": {}
+    "C:\\Users\\evgen\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/zhenia/RiderProjects/WebApplication1/WebApplication1/WebApplication1.csproj",
+      "projectUniqueName": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\WebApplication1\\WebApplication1.csproj",
       "projectName": "WebApplication1",
-      "projectPath": "/home/zhenia/RiderProjects/WebApplication1/WebApplication1/WebApplication1.csproj",
-      "packagesPath": "/home/zhenia/.nuget/packages/",
-      "outputPath": "/home/zhenia/RiderProjects/WebApplication1/WebApplication1/obj/",
+      "projectPath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\WebApplication1\\WebApplication1.csproj",
+      "packagesPath": "C:\\Users\\evgen\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\WebApplication1\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/home/zhenia/.nuget/NuGet/NuGet.Config"
+        "C:\\Users\\evgen\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
@@ -2859,6 +2859,7 @@
       },
       "frameworks": {
         "net10.0": {
+          "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {}
         }
@@ -2873,10 +2874,11 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.100"
+      "SdkAnalysisLevel": "10.0.200"
     },
     "frameworks": {
       "net10.0": {
+        "framework": "net10.0",
         "targetAlias": "net10.0",
         "dependencies": {
           "AutoMapper": {
@@ -2939,7 +2941,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.112/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

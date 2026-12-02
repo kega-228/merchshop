@@ -1,4 +1,5 @@
 using AutoMapper;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using WebApplication1.Models.DTO;
 using WebApplication1.Service;
@@ -8,13 +9,17 @@ namespace WebApplication1.Controllers;
 [ApiController]
 [Route("orders")]
 public class OrderController(IMapper mapper,
-    OrderService service) : ControllerBase
+    OrderService service,
+    IValidator<OrderItemUpdateDto> itemValidator) : ControllerBase
 {
     [HttpPost]
     public async Task<ActionResult<OrderDto>> CreateOrder()
     {
         var order = await service.AddNewOrderAsync();
-        return Ok(order);
+        return CreatedAtAction(
+            nameof(GetOrderById),
+            new { id = order.Id },
+            new { id = order.Id });
     }
 
     [HttpGet("{id:int}")]

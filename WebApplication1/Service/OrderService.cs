@@ -106,7 +106,7 @@ public class OrderService(ApiDbContext context)
         var order = await context.Orders.Include(o => o.OrderItems).FirstOrDefaultAsync(o => o.Id == id);
         if (order == null) return null;
         if (order.Status != OrderStatus.Cart) throw new InvalidOperationException("Order is not in cart.");
-        if (order.OrderItems.Count == 0) throw new InvalidOperationException("Cart is empty.");
+        if (order.OrderItems.Count == 0) throw new Exception("Cart is empty.");
         order.Status = "Placed";
         order.PlacedAt = DateTime.Now;
         await context.SaveChangesAsync();
