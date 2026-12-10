@@ -8,7 +8,7 @@ namespace WebApplication1.Controllers;
 
 [ApiController]
 [Route("products")]
-public class ProductController(ProductService productService, IMapper mapper)
+public class ProductController(IProductService productService, IMapper mapper)
     : ControllerBase
 {
     [HttpGet]

@@ -1,8 +1,10 @@
+using MerchShopP41.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace WebApplication1.Models;
 
-public class ApiDbContext : DbContext
+public class ApiDbContext : IdentityDbContext<AppUser>
 {
     public DbSet<Product> Products { get; set; }
     public DbSet<Order> Orders { get; set; }

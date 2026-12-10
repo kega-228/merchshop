@@ -3,7 +3,7 @@ using WebApplication1.Models;
 
 namespace WebApplication1.Service;
 
-public class OrderService(ApiDbContext context) 
+public class OrderService(ApiDbContext context) : IOrderService
 {
     public async Task<List<Order>> GetAllAsync()
     {
@@ -33,7 +33,7 @@ public class OrderService(ApiDbContext context)
         return order;
     }
 
-    public async Task<Order> AddOrderItemAsync(int orderId, int productId, int quantity)
+    public async Task<Order?> AddOrderItemAsync(int orderId, int productId, int quantity)
     {
         
         var order = await context.Orders
@@ -79,7 +79,7 @@ public class OrderService(ApiDbContext context)
         return order;
     }
 
-    public async Task<Order> DeleteProductAsync(int id, int productId)
+    public async Task<Order?> DeleteProductAsync(int id, int productId)
     {
         var order = await context.Orders
             .Include(o => o.OrderItems)
@@ -101,7 +101,7 @@ public class OrderService(ApiDbContext context)
         return order;
     }
 
-    public async Task<Order> PlaceOrderAsync(int id)
+    public async Task<Order?> PlaceOrderAsync(int id)
     {
         var order = await context.Orders.Include(o => o.OrderItems).FirstOrDefaultAsync(o => o.Id == id);
         if (order == null) return null;

@@ -9,7 +9,7 @@ namespace WebApplication1.Controllers;
 [ApiController]
 [Route("orders")]
 public class OrderController(IMapper mapper,
-    OrderService service,
+    IOrderService service,
     IValidator<OrderItemUpdateDto> itemValidator) : ControllerBase
 {
     [HttpPost]

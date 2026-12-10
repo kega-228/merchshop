@@ -3,7 +3,7 @@ using WebApplication1.Models;
 
 namespace WebApplication1.Service;
 
-public class ProductService(ApiDbContext context)
+public class ProductService(ApiDbContext context) : IProductService
 {
     public async Task<ICollection<Product>> GetAllAsync()
     {
@@ -13,7 +13,7 @@ public class ProductService(ApiDbContext context)
             .ToListAsync();
         return products;
     }
-    public async Task<Product> GetByIdAsync(int id)
+    public async Task<Product?> GetByIdAsync(int id)
     {
         var product = await context.Products.FindAsync(id);
         if (product == null) return null;
@@ -36,7 +36,7 @@ public class ProductService(ApiDbContext context)
         return true;
     }
 
-    public async Task<Product> UpdateProductAsync(string? name, bool? isAvailable, decimal? price, int id)
+    public async Task<Product?> UpdateProductAsync(string? name, bool? isAvailable, decimal? price, int id)
     {
         var product = await context.Products.FindAsync(id);
         if (product == null) return null;
