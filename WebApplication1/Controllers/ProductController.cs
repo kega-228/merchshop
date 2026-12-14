@@ -7,7 +7,7 @@ using WebApplication1.Models.DTO;
 namespace WebApplication1.Controllers;
 
 [ApiController]
-[Route("products")]
+[Route("api/products")]
 public class ProductController(IProductService productService, IMapper mapper)
     : ControllerBase
 {

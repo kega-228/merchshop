@@ -7,7 +7,7 @@ using WebApplication1.Service;
 namespace WebApplication1.Controllers;
 
 [ApiController]
-[Route("orders")]
+[Route("api/orders")]
 public class OrderController(IMapper mapper,
     IOrderService service,
     IValidator<OrderItemUpdateDto> itemValidator) : ControllerBase
@@ -108,6 +108,7 @@ public class OrderController(IMapper mapper,
         try
         {
             var order = await service.PlaceOrderAsync(id);
+            if (order == null) return NotFound();
             var orderDto = mapper.Map<OrderDto>(order);
             return Ok(orderDto);
         }

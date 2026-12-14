@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "6y1jrIUXDhU=",
+  "dgSpecHash": "ixvlTO/jeGA=",
   "success": true,
   "projectFilePath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\WebApplication1\\WebApplication1.csproj",
   "expectedPackageFiles": [
@@ -10,7 +10,9 @@
     "C:\\Users\\evgen\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.aspnetcore.authentication.jwtbearer\\10.0.15\\microsoft.aspnetcore.authentication.jwtbearer.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\10.0.15\\microsoft.aspnetcore.identity.entityframeworkcore.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.aspnetcore.mvc.testing\\10.0.15\\microsoft.aspnetcore.mvc.testing.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.15\\microsoft.aspnetcore.openapi.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.aspnetcore.testhost\\10.0.15\\microsoft.aspnetcore.testhost.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.bcl.cryptography\\10.0.2\\microsoft.bcl.cryptography.10.0.2.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.build.framework\\18.0.2\\microsoft.build.framework.18.0.2.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.codeanalysis.analyzers\\3.11.0\\microsoft.codeanalysis.analyzers.3.11.0.nupkg.sha512",
@@ -24,6 +26,7 @@
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\10.0.15\\microsoft.entityframeworkcore.abstractions.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\10.0.15\\microsoft.entityframeworkcore.analyzers.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.entityframeworkcore.design\\10.0.15\\microsoft.entityframeworkcore.design.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.entityframeworkcore.inmemory\\10.0.15\\microsoft.entityframeworkcore.inmemory.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\10.0.15\\microsoft.entityframeworkcore.relational.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.entityframeworkcore.sqlite\\10.0.15\\microsoft.entityframeworkcore.sqlite.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.entityframeworkcore.sqlite.core\\10.0.15\\microsoft.entityframeworkcore.sqlite.core.10.0.15.nupkg.sha512",
@@ -54,5 +57,30 @@
     "C:\\Users\\evgen\\.nuget\\packages\\system.composition.typedparts\\9.0.0\\system.composition.typedparts.9.0.0.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\system.identitymodel.tokens.jwt\\8.19.2\\system.identitymodel.tokens.jwt.8.19.2.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.15 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc",
+      "projectPath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\WebApplication1\\WebApplication1.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\WebApplication1\\WebApplication1.csproj",
+      "libraryId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "projectPath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\WebApplication1\\WebApplication1.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\WebApplication1\\WebApplication1.csproj",
+      "libraryId": "Microsoft.Bcl.Cryptography",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }

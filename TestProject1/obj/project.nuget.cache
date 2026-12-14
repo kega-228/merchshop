@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "DeH7RJb52ao=",
+  "dgSpecHash": "8/p40C9NjRc=",
   "success": true,
   "projectFilePath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\TestProject1\\TestProject1.csproj",
   "expectedPackageFiles": [
@@ -13,13 +13,16 @@
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.aspnetcore.cryptography.internal\\10.0.15\\microsoft.aspnetcore.cryptography.internal.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.aspnetcore.cryptography.keyderivation\\10.0.15\\microsoft.aspnetcore.cryptography.keyderivation.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\10.0.15\\microsoft.aspnetcore.identity.entityframeworkcore.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.aspnetcore.mvc.testing\\10.0.15\\microsoft.aspnetcore.mvc.testing.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.15\\microsoft.aspnetcore.openapi.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.aspnetcore.testhost\\10.0.15\\microsoft.aspnetcore.testhost.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.bcl.cryptography\\10.0.2\\microsoft.bcl.cryptography.10.0.2.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.codecoverage\\17.14.1\\microsoft.codecoverage.17.14.1.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.data.sqlite.core\\10.0.15\\microsoft.data.sqlite.core.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.entityframeworkcore\\10.0.15\\microsoft.entityframeworkcore.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\10.0.15\\microsoft.entityframeworkcore.abstractions.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\10.0.15\\microsoft.entityframeworkcore.analyzers.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.entityframeworkcore.inmemory\\10.0.15\\microsoft.entityframeworkcore.inmemory.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\10.0.15\\microsoft.entityframeworkcore.relational.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.entityframeworkcore.sqlite\\10.0.15\\microsoft.entityframeworkcore.sqlite.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.entityframeworkcore.sqlite.core\\10.0.15\\microsoft.entityframeworkcore.sqlite.core.10.0.15.nupkg.sha512",
@@ -28,15 +31,30 @@
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.configuration\\10.0.15\\microsoft.extensions.configuration.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\10.0.15\\microsoft.extensions.configuration.abstractions.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.configuration.binder\\10.0.15\\microsoft.extensions.configuration.binder.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.configuration.commandline\\10.0.15\\microsoft.extensions.configuration.commandline.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.configuration.environmentvariables\\10.0.15\\microsoft.extensions.configuration.environmentvariables.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.configuration.fileextensions\\10.0.15\\microsoft.extensions.configuration.fileextensions.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.configuration.json\\10.0.15\\microsoft.extensions.configuration.json.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.configuration.usersecrets\\10.0.15\\microsoft.extensions.configuration.usersecrets.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\10.0.15\\microsoft.extensions.dependencyinjection.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.15\\microsoft.extensions.dependencyinjection.abstractions.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.dependencymodel\\10.0.15\\microsoft.extensions.dependencymodel.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.diagnostics\\10.0.15\\microsoft.extensions.diagnostics.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.diagnostics.abstractions\\10.0.15\\microsoft.extensions.diagnostics.abstractions.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.fileproviders.abstractions\\10.0.15\\microsoft.extensions.fileproviders.abstractions.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.fileproviders.physical\\10.0.15\\microsoft.extensions.fileproviders.physical.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.filesystemglobbing\\10.0.15\\microsoft.extensions.filesystemglobbing.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.hosting\\10.0.15\\microsoft.extensions.hosting.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.hosting.abstractions\\10.0.15\\microsoft.extensions.hosting.abstractions.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.identity.core\\10.0.15\\microsoft.extensions.identity.core.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.identity.stores\\10.0.15\\microsoft.extensions.identity.stores.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.logging\\10.0.15\\microsoft.extensions.logging.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.15\\microsoft.extensions.logging.abstractions.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.logging.configuration\\10.0.15\\microsoft.extensions.logging.configuration.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.logging.console\\10.0.15\\microsoft.extensions.logging.console.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.logging.debug\\10.0.15\\microsoft.extensions.logging.debug.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.logging.eventlog\\10.0.15\\microsoft.extensions.logging.eventlog.10.0.15.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.logging.eventsource\\10.0.15\\microsoft.extensions.logging.eventsource.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.options\\10.0.15\\microsoft.extensions.options.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.options.configurationextensions\\10.0.15\\microsoft.extensions.options.configurationextensions.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\microsoft.extensions.primitives\\10.0.15\\microsoft.extensions.primitives.10.0.15.nupkg.sha512",
@@ -58,7 +76,7 @@
     "C:\\Users\\evgen\\.nuget\\packages\\sqlitepclraw.provider.e_sqlite3\\2.1.13\\sqlitepclraw.provider.e_sqlite3.2.1.13.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\swashbuckle.aspnetcore.swagger\\10.3.1\\swashbuckle.aspnetcore.swagger.10.3.1.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\swashbuckle.aspnetcore.swaggergen\\10.3.1\\swashbuckle.aspnetcore.swaggergen.10.3.1.nupkg.sha512",
-    "C:\\Users\\evgen\\.nuget\\packages\\system.diagnostics.eventlog\\6.0.0\\system.diagnostics.eventlog.6.0.0.nupkg.sha512",
+    "C:\\Users\\evgen\\.nuget\\packages\\system.diagnostics.eventlog\\10.0.15\\system.diagnostics.eventlog.10.0.15.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\system.identitymodel.tokens.jwt\\8.19.2\\system.identitymodel.tokens.jwt.8.19.2.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\xunit\\2.9.3\\xunit.2.9.3.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\xunit.abstractions\\2.0.3\\xunit.abstractions.2.0.3.nupkg.sha512",
@@ -69,5 +87,54 @@
     "C:\\Users\\evgen\\.nuget\\packages\\xunit.extensibility.execution\\2.9.3\\xunit.extensibility.execution.2.9.3.nupkg.sha512",
     "C:\\Users\\evgen\\.nuget\\packages\\xunit.runner.visualstudio\\3.1.4\\xunit.runner.visualstudio.3.1.4.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.15 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc",
+      "projectPath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\TestProject1\\TestProject1.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\TestProject1\\TestProject1.csproj",
+      "libraryId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "projectPath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\TestProject1\\TestProject1.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\TestProject1\\TestProject1.csproj",
+      "libraryId": "Microsoft.Bcl.Cryptography",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Microsoft.Extensions.Identity.Core' 10.0.15 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc",
+      "projectPath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\TestProject1\\TestProject1.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\TestProject1\\TestProject1.csproj",
+      "libraryId": "Microsoft.Extensions.Identity.Core",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Microsoft.Extensions.Identity.Core' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-fq9x-gv3c-8fxr",
+      "projectPath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\TestProject1\\TestProject1.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\evgen\\RiderProjects\\merchshop1\\TestProject1\\TestProject1.csproj",
+      "libraryId": "Microsoft.Extensions.Identity.Core",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }

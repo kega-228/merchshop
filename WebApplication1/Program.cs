@@ -4,9 +4,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using WebApplication1.Models;
 using WebApplication1.Models.Mapping;
+using WebApplication1.Models.Options;
 using WebApplication1.Service;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddOptions<ShopInfoOptions>()
+    .Bind(builder.Configuration.GetSection("ShopInfo"))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
 builder.Services.AddDbContext<ApiDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 // Add services to the container.
@@ -14,10 +19,10 @@ builder.Services.AddDbContext<ApiDbContext>(options =>
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
 
-builder.Services.AddScoped<OrderService>();
+builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IProductService, ProductService>();
 
-var jwtKey = builder.Configuration["JwtKey"] ?? throw new InvalidOperationException("JwtKey cannot be null.");
+//var jwtKey = builder.Configuration["JwtKey"] ?? throw new InvalidOperationException("JwtKey cannot be null.");
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -33,7 +38,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
 
-            IssuerSigningKey = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(jwtKey)),
+            //IssuerSigningKey = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(jwtKey)),
         };
     });
 

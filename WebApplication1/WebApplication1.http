@@ -33,9 +33,9 @@ DELETE {{baseUrl}}/{{routePrefix}}/1
 Accept: application/json
 
 ### 6. 
-POST {{baseUrl}}/orders/
+POST {{baseUrl}}/api/orders/
 Accept: application/json
 
 ### 7.
-POST {{baseUrl}}/orders/3/checkout
+POST {{baseUrl}}/api/orders/3/checkout
 Accept: application/json
