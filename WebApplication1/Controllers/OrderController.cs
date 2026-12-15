@@ -1,21 +1,26 @@
 using AutoMapper;
 using FluentValidation;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using WebApplication1.Models.DTO;
 using WebApplication1.Service;
 
 namespace WebApplication1.Controllers;
 
 [ApiController]
+[Authorize(AuthenticationSchemes = "Identity.Bearer")]
 [Route("api/orders")]
 public class OrderController(IMapper mapper,
     IOrderService service,
     IValidator<OrderItemUpdateDto> itemValidator) : ControllerBase
 {
+    private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
     [HttpPost]
     public async Task<ActionResult<OrderDto>> CreateOrder()
     {
-        var order = await service.AddNewOrderAsync();
+        var order = await service.AddNewOrderAsync(UserId);
         return CreatedAtAction(
             nameof(GetOrderById),
             new { id = order.Id },
@@ -25,7 +30,7 @@ public class OrderController(IMapper mapper,
     [HttpGet("{id:int}")]
     public async Task<ActionResult<OrderDto>> GetOrderById([FromRoute] int id)
     {
-        var order = await service.GetByIdAsync(id);
+        var order = await service.GetByIdAsync(id, UserId);
         if (order == null) return NotFound();
         var orderDto = mapper.Map<OrderDto>(order);
         return Ok(orderDto);    
@@ -35,7 +40,7 @@ public class OrderController(IMapper mapper,
     {
         try
         {
-            var order = await service.AddOrderItemAsync(id, orderItemDto.ProductId, orderItemDto.Quantity);
+            var order = await service.AddOrderItemAsync(id, orderItemDto.ProductId, orderItemDto.Quantity, UserId);
             if (order == null) return NotFound();
             if (order.Status != "Cart") return /*409*/ Conflict();
             var orderDto = mapper.Map<OrderDto>(order);
@@ -50,7 +55,7 @@ public class OrderController(IMapper mapper,
     {
         try
         {
-            var result = await service.DeleteProductAsync(id, productId);
+            var result = await service.DeleteProductAsync(id, productId, UserId);
 
             if (result == null) return NotFound();
             var orderDto = mapper.Map<OrderDto>(result);
@@ -71,9 +76,9 @@ public class OrderController(IMapper mapper,
         };
         try
         {
-            var order = await service.AddOrderItemAsync(id, productId, updateOrderItem.Quantity);
+            var order = await service.AddOrderItemAsync(id, productId, updateOrderItem.Quantity, UserId);
             if (order == null) return NotFound();
-            var updatedOrder = await service.GetByIdAsync(id);
+            var updatedOrder = await service.GetByIdAsync(id, UserId);
             var orderDto = mapper.Map<OrderDto>(order);
             return Ok(orderDto);
         }
@@ -91,9 +96,9 @@ public class OrderController(IMapper mapper,
         };
         try
         {
-            var order = await service.AddOrderItemAsync(id, productId, updateOrderItem.Quantity);
+            var order = await service.AddOrderItemAsync(id, productId, updateOrderItem.Quantity, UserId);
             if (order == null) return NotFound();
-            var updatedOrder = await service.GetByIdAsync(id);
+            var updatedOrder = await service.GetByIdAsync(id, UserId);
             var orderDto = mapper.Map<OrderDto>(updatedOrder);
             return Ok(orderDto);   
         }
@@ -107,7 +112,7 @@ public class OrderController(IMapper mapper,
     {
         try
         {
-            var order = await service.PlaceOrderAsync(id);
+            var order = await service.PlaceOrderAsync(id, UserId);
             if (order == null) return NotFound();
             var orderDto = mapper.Map<OrderDto>(order);
             return Ok(orderDto);

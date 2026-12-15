@@ -39,3 +39,66 @@ Accept: application/json
 ### 7.
 POST {{baseUrl}}/api/orders/3/checkout
 Accept: application/json
+
+### ===== Авторизація (ASP.NET Identity) =====
+
+### 8. Реєстрація
+POST {{baseUrl}}/api/account/register
+Content-Type: application/json
+
+{
+  "email": "demo@example.com",
+  "password": "1234",
+  "displayName": "Demo"
+}
+
+### 9. Вхід (у відповіді accessToken)
+POST {{baseUrl}}/api/account/login
+Content-Type: application/json
+
+{
+  "email": "demo@example.com",
+  "password": "1234"
+}
+
+> {%
+    client.global.set("token", response.body.accessToken);
+%}
+
+### 10. Замовлення БЕЗ токена -> 401 Unauthorized
+POST {{baseUrl}}/api/orders
+
+### 11. Замовлення З токеном -> 201 Created
+POST {{baseUrl}}/api/orders
+Authorization: Bearer {{token}}
+
+### 12. Отримати замовлення з токеном -> 200 OK
+GET {{baseUrl}}/api/orders/1
+Authorization: Bearer {{token}}
+
+### 13. Другий користувач
+POST {{baseUrl}}/api/account/register
+Content-Type: application/json
+
+{
+  "email": "other@example.com",
+  "password": "1234",
+  "displayName": "Other"
+}
+
+### 14. Вхід другого користувача
+POST {{baseUrl}}/api/account/login
+Content-Type: application/json
+
+{
+  "email": "other@example.com",
+  "password": "1234"
+}
+
+> {%
+    client.global.set("token2", response.body.accessToken);
+%}
+
+### 15. Чуже замовлення (id з кроку 11) -> 404 Not Found
+GET {{baseUrl}}/api/orders/1
+Authorization: Bearer {{token2}}

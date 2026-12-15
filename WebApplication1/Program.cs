@@ -1,13 +1,22 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Serilog;
 using WebApplication1.Models;
 using WebApplication1.Models.Mapping;
 using WebApplication1.Models.Options;
 using WebApplication1.Service;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddSerilog((services, configuration) =>
+{
+    configuration
+        .ReadFrom.Configuration(builder.Configuration)
+        .ReadFrom.Services(services)
+        .Enrich.FromLogContext();
+});
 builder.Services.AddOptions<ShopInfoOptions>()
     .Bind(builder.Configuration.GetSection("ShopInfo"))
     .ValidateDataAnnotations()
@@ -22,6 +31,29 @@ builder.Services.AddControllers();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IProductService, ProductService>();
 
+builder.Services
+    .AddIdentityCore<AppUser>(options =>
+    {
+        // Налаштування вимог до пароля
+        options.Password.RequireDigit = false;
+        options.Password.RequireLowercase = false;
+        options.Password.RequireNonAlphanumeric = false;
+        options.Password.RequireUppercase = false;
+        options.Password.RequiredLength = 4;
+        options.Password.RequiredUniqueChars = 0;
+
+        options.User.RequireUniqueEmail = true; // Вимога унікальної електронної пошти
+
+        options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5); // Час блокування після невдалих спроб входу
+        options.Lockout.MaxFailedAccessAttempts = 5; // Максимальна кількість невдалих спроб входу
+
+        options.SignIn.RequireConfirmedEmail = false; // Вимога підтвердження електронної пошти при вході
+        options.SignIn.RequireConfirmedPhoneNumber = false; // Вимога підтвердження номера телефону при вході
+
+    })
+    .AddRoles<IdentityRole>() // Додати підтримку ролей
+    .AddEntityFrameworkStores<ApiDbContext>() // Використовувати базу даних для зберігання користувачів та ролей
+    .AddSignInManager();
 //var jwtKey = builder.Configuration["JwtKey"] ?? throw new InvalidOperationException("JwtKey cannot be null.");
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -40,12 +72,16 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
             //IssuerSigningKey = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(jwtKey)),
         };
-    });
+    })
+    .AddBearerToken(IdentityConstants.BearerScheme);
 
 builder.Services.AddAutoMapper(o => { }, typeof(ProductMapperProfile));
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 var app = builder.Build();
 app.MapControllers();
+app.UseSerilogRequestLogging();
 // Configure the HTTP request pipeline.
 app.UseStaticFiles();
+app.UseAuthentication();
+app.UseAuthorization();
 app.Run();

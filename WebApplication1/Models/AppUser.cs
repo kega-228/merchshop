@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace MerchShopP41.Models;
+namespace WebApplication1.Models;
 
 public class AppUser : IdentityUser
 {

@@ -1,13 +1,13 @@
 ﻿using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using MerchShopP41.Models;
+using WebApplication1.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using JwtRegisteredClaimNames = Microsoft.IdentityModel.JsonWebTokens.JwtRegisteredClaimNames;
 
 namespace WebApplication1.Service;
 
-public class TokenService(IConfiguration  configuration, UserManager<AppUser> userManager)
+public class TokenService(IConfiguration  configuration, UserManager<AppUser> userManager, ILogger<TokenService> logger)
 {
     public async Task<string> GetTokenAsync(AppUser user)
     {
@@ -38,6 +38,7 @@ public class TokenService(IConfiguration  configuration, UserManager<AppUser> us
         };
 
         var tokenHandler = new JwtSecurityTokenHandler();
+        logger.LogInformation("Token Generated");
         return tokenHandler.WriteToken(tokenHandler.CreateToken(tokenDescriptor));
     }
 }

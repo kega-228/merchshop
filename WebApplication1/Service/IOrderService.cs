@@ -4,10 +4,10 @@ namespace WebApplication1.Service;
 
 public interface IOrderService
 {
-    public Task<List<Order>> GetAllAsync();
-    public Task<Order?> GetByIdAsync(int id);
-    public Task<Order> AddNewOrderAsync();
-    public Task<Order?> AddOrderItemAsync(int orderId, int productId, int quantity);
-    public Task<Order?> DeleteProductAsync(int id, int productId);
-    public Task<Order?> PlaceOrderAsync(int id);
+    public Task<List<Order>> GetAllAsync(string userId);
+    public Task<Order?> GetByIdAsync(int id, string userId);
+    public Task<Order> AddNewOrderAsync(string userId);
+    public Task<Order?> AddOrderItemAsync(int orderId, int productId, int quantity, string userId);
+    public Task<Order?> DeleteProductAsync(int id, int productId, string userId);
+    public Task<Order?> PlaceOrderAsync(int id, string userId);
 }

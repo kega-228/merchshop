@@ -1,5 +1,5 @@
 ﻿using System.Security.Claims;
-using MerchShopP41.Models;
+using WebApplication1.Models;
 using Microsoft.AspNetCore.Identity;
 
 namespace WebApplication1.Service;
