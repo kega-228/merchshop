@@ -10,4 +10,6 @@ public interface IOrderService
     public Task<Order?> AddOrderItemAsync(int orderId, int productId, int quantity, string userId);
     public Task<Order?> DeleteProductAsync(int id, int productId, string userId);
     public Task<Order?> PlaceOrderAsync(int id, string userId);
+    public Task<List<Order>> GetAllForAdminAsync();
+    public Task<Order?> GetByIdForAdminAsync(int id);
 }

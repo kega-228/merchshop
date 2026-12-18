@@ -25,6 +25,7 @@ public class AccountController(UserManager<AppUser> userManager,
         {
             return BadRequest(result.Errors);
         }
+        await userManager.AddToRoleAsync(user, Roles.User);
         return Ok(new { Message = "User created successfully" });
     }
 

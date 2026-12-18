@@ -9,6 +9,7 @@ using WebApplication1.Models.Mapping;
 using WebApplication1.Models.Options;
 using WebApplication1.Service;
 
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSerilog((services, configuration) =>
 {
@@ -78,6 +79,23 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAutoMapper(o => { }, typeof(ProductMapperProfile));
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
+
+    foreach (var role in new[] { Roles.User, Roles.Admin })
+        if (!await roleManager.RoleExistsAsync(role))
+            await roleManager.CreateAsync(new IdentityRole(role));
+
+    const string adminEmail = "admin@merchshop.com";
+    if (await userManager.FindByEmailAsync(adminEmail) == null)
+    {
+        var admin = new AppUser { UserName = adminEmail, Email = adminEmail, DisplayName = "Admin" };
+        var res = await userManager.CreateAsync(admin, "admin1234");
+        if (res.Succeeded) await userManager.AddToRoleAsync(admin, Roles.Admin);
+    }
+}
 app.MapControllers();
 app.UseSerilogRequestLogging();
 // Configure the HTTP request pipeline.

@@ -13,11 +13,15 @@ public class OrderService(ApiDbContext context, ILogger<OrderService> logger) : 
     
     public async Task<Order?> GetByIdAsync(int id, string userId)
     {
-        return await context.Orders
+        var order = await context.Orders
             .AsNoTracking()
-            .Include(o => o.OrderItems)
-            .ThenInclude(oi => oi.Product)
-            .FirstOrDefaultAsync(o => o.Id == id && o.UserId == userId);
+            .Include(o => o.OrderItems).ThenInclude(oi => oi.Product)
+            .FirstOrDefaultAsync(o => o.Id == id);
+
+        if (order == null) return null;
+        if (order.UserId != userId)
+            throw new UnauthorizedAccessException("This order belongs to another user.");
+        return order;
     }
 
     public async Task<Order> AddNewOrderAsync(string userId)
@@ -40,12 +44,14 @@ public class OrderService(ApiDbContext context, ILogger<OrderService> logger) : 
         
         var order = await context.Orders
             .Include(o => o.OrderItems).ThenInclude(orderItem => orderItem.Product)
-            .FirstOrDefaultAsync(o => o.Id == orderId && o.UserId == userId);
+            .FirstOrDefaultAsync(o => o.Id == orderId);
         if (order == null)
         {
             logger.LogError("Order {OrderId} not found.", orderId);
             return null;
         }
+        if (order.UserId != userId)
+            throw new UnauthorizedAccessException("This order belongs to another user.");
 
         if (order.Status != OrderStatus.Cart)
         {
@@ -112,12 +118,14 @@ public class OrderService(ApiDbContext context, ILogger<OrderService> logger) : 
     {
         var order = await context.Orders
             .Include(o => o.OrderItems)
-            .FirstOrDefaultAsync(o => o.Id == id && o.UserId == userId);
+            .FirstOrDefaultAsync(o => o.Id == id);
         if (order == null)
         {
             logger.LogError("Order {Id} not found.", id);
             return null;
         }
+        if (order.UserId != userId)
+            throw new UnauthorizedAccessException("This order belongs to another user.");
         if (order.Status != OrderStatus.Cart)
         {
             logger.LogError("Order {OrderId} is not in the cart.", order.Id);
@@ -144,12 +152,14 @@ public class OrderService(ApiDbContext context, ILogger<OrderService> logger) : 
 
     public async Task<Order?> PlaceOrderAsync(int id, string userId)
     {
-        var order = await context.Orders.Include(o => o.OrderItems).FirstOrDefaultAsync(o => o.Id == id && o.UserId == userId);
+        var order = await context.Orders.Include(o => o.OrderItems).FirstOrDefaultAsync(o => o.Id == id);
         if (order == null)
         {
             logger.LogError("Order {Id} not found.", id);
             return null;
         }
+        if (order.UserId != userId)
+            throw new UnauthorizedAccessException("This order belongs to another user.");
         if (order.Status != OrderStatus.Cart)
         {
             logger.LogError("Order {OrderId} is not in the cart.", order.Id);
@@ -167,4 +177,13 @@ public class OrderService(ApiDbContext context, ILogger<OrderService> logger) : 
         return order;
     }
 
+    public async Task<List<Order>> GetAllForAdminAsync() =>
+        await context.Orders.AsNoTracking()
+            .Include(o => o.OrderItems).ThenInclude(oi => oi.Product)
+            .ToListAsync();
+
+    public async Task<Order?> GetByIdForAdminAsync(int id) =>
+        await context.Orders.AsNoTracking()
+            .Include(o => o.OrderItems).ThenInclude(oi => oi.Product)
+            .FirstOrDefaultAsync(o => o.Id == id); 
 }
