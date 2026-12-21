@@ -2,13 +2,16 @@
 using System.Security.Claims;
 using WebApplication1.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using JwtRegisteredClaimNames = Microsoft.IdentityModel.JsonWebTokens.JwtRegisteredClaimNames;
+using TokenOptions = WebApplication1.Models.Options.TokenOptions;
 
 namespace WebApplication1.Service;
 
-public class TokenService(IConfiguration  configuration, UserManager<AppUser> userManager, ILogger<TokenService> logger)
+public class TokenService(IOptions<TokenOptions> tokenOptions, UserManager<AppUser> userManager, ILogger<TokenService> logger)
 {
+    private readonly TokenOptions _options = tokenOptions.Value;
     public async Task<string> GetTokenAsync(AppUser user)
     {
         var claims = new List<Claim>
@@ -25,16 +28,16 @@ public class TokenService(IConfiguration  configuration, UserManager<AppUser> us
             claims.Add(new Claim("role", role));
         }
         
-        var key = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(configuration["Jwt:Key"]));
-        var expiresAt = DateTime.UtcNow.AddMinutes(configuration.GetValue<int>("Jwt:ExpiresInMinutes"));
+        var key = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(_options.Key));
+        var expiresAt = DateTime.UtcNow.AddMinutes(_options.ExpiresInMinutes);
 
         var tokenDescriptor = new SecurityTokenDescriptor
         {
             Subject = new ClaimsIdentity(claims),
             Expires = expiresAt,
             SigningCredentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256Signature),
-            Issuer = configuration["Jwt:Issuer"],
-            Audience = configuration["Jwt:Audience"],
+            Issuer = _options.Issuer,
+            Audience = _options.Audience,
         };
 
         var tokenHandler = new JwtSecurityTokenHandler();
