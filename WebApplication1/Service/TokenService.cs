@@ -23,6 +23,10 @@ public class TokenService(IOptions<TokenOptions> tokenOptions, UserManager<AppUs
         };
         
         var userRoles = await userManager.GetRolesAsync(user);
+        if (!userRoles.Any())
+        {
+            logger.LogError("No roles found");
+        }
         foreach (var role in userRoles)
         {
             claims.Add(new Claim("role", role));

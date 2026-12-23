@@ -11,7 +11,7 @@ using WebApplication1.Service;
 namespace WebApplication1.Controllers;
 
 [ApiController]
-[Authorize(AuthenticationSchemes = "Identity.Bearer", Roles = Roles.User)]
+[Authorize(Roles = Roles.User)]
 [Route("api/orders")]
 public class OrderController(IMapper mapper,
     IOrderService service,

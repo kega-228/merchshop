@@ -62,7 +62,7 @@ Content-Type: application/json
 }
 
 > {%
-    client.global.set("token", response.body.accessToken);
+    client.global.set("token", response.body.token);
 %}
 
 ### 10. Замовлення БЕЗ токена -> 401 Unauthorized
@@ -81,7 +81,7 @@ POST {{baseUrl}}/api/account/register
 Content-Type: application/json
 
 {
-  "email": "othe2r@example.com",
+  "email": "othe3r@example.com",
   "password": "1234",
   "displayName": "Other"
 }
@@ -91,12 +91,12 @@ POST {{baseUrl}}/api/account/login
 Content-Type: application/json
 
 {
-  "email": "othe2r@example.com",
+  "email": "othe3r@example.com",
   "password": "1234"
 }
 
 > {%
-    client.global.set("token2", response.body.accessToken);
+    client.global.set("token2", response.body.token);
 %}
 
 ### 15. Чуже замовлення (id з кроку 11) -> 404 Not Found
